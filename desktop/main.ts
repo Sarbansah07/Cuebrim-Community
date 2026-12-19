@@ -60,6 +60,21 @@ else app.whenReady().then(async () => {
     for (let n=0;n<100 && !document.querySelector('textarea:not(:disabled)');n++)
       await new Promise(resolve => setTimeout(resolve, 50))
     if (!document.querySelector('textarea:not(:disabled)') || window.require) return false
+    const reset = document.querySelector('button[aria-label="Reset practice timer"]')
+    const notes = document.querySelector('#notes')
+    const clock = document.querySelector('.timer time')
+    if (!reset || !notes || !clock) return false
+    document.querySelector('.timer button').click()
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(notes, 'Practice note')
+    notes.dispatchEvent(new Event('input', { bubbles: true }))
+    for (let n=0;n<60 && clock.textContent === '00:00';n++)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    if (clock.textContent === '00:00') return false
+    reset.focus()
+    reset.click()
+    await new Promise(resolve => setTimeout(resolve, 100))
+    if (clock.textContent !== '00:00' || notes.value !== 'Practice note' ||
+        document.querySelector('.timer button').textContent !== 'Start timer') return false
     document.querySelector('aside > button').click()
     const modal = document.querySelector('dialog[open]')
     if (!modal || !modal.textContent.includes('END OF TERMS AND CONDITIONS')) return false

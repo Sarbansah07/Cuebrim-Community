@@ -39,7 +39,7 @@ function Clock() {
       if (start === null) setStart(at)
       else { setTotal(total + at - start); setStart(null) }
     }}>{start === null ? total ? 'Resume' : 'Start timer' : 'Pause'}</button>
-    <button onClick={() => { setStart(null); setTotal(0) }}>Reset</button>
+    <button aria-label="Reset practice timer" onClick={() => { setStart(null); setTotal(0) }}>Reset</button>
   </div>
 }
 

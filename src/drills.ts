@@ -17,6 +17,7 @@ export const drills: Drill[] = [
     cases: [
       ['slots = []   arrival = 3', '0 — the empty array has length zero.'],
       ['slots = [4, 4, 4]   arrival = 4', '0 — continue searching left after equality.'],
+      ['slots = [8, 10, 14]   arrival = 9', '1 — the next slot starts at 10. Returning 3 would mean no slot is available.'],
       ['slots = [1, 5, 7]   arrival = 9', '3 — allow the search to reach the end.']
     ]
   },
